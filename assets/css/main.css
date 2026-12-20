@@ -1702,6 +1702,7 @@ section,
 .team .team-member .member-img {
   position: relative;
   overflow: hidden;
+  height: 360px;
 }
 
 .team .team-member .member-img:after {
