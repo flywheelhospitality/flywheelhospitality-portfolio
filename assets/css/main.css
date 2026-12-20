@@ -2895,3 +2895,103 @@ section,
 .contact .fw-enquiry-form .field-error { display:none; color:#c0392b; font-size:12.5px; margin-top:4px; }
 .contact .fw-enquiry-form .is-invalid { border-color:#c0392b !important; }
 .contact .fw-enquiry-form .is-invalid + .field-error { display:block; }
+
+
+/* =========================================================
+     GROWTH TIMELINE — copy everything from here to the
+     "END GROWTH TIMELINE" marker into assets/css/main.css
+     ========================================================= */
+  .growth-timeline {
+    --gt-green: #1b3a2b;
+    --gt-bronze: #9a5b2c;
+    --gt-bronze-soft: #f6eee7;
+    --gt-text: #2b2b2b;
+    --gt-muted: #6b6b6b;
+    padding: 70px 0;
+  }
+  .growth-timeline .gt-container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+  .growth-timeline .gt-heading { text-align: center; margin-bottom: 56px; }
+  .growth-timeline .gt-eyebrow {
+    display: inline-block; font-size: 13px; font-weight: 700; letter-spacing: 1.5px;
+    text-transform: uppercase; color: var(--gt-bronze); background: var(--gt-bronze-soft);
+    padding: 6px 16px; border-radius: 50px; margin-bottom: 12px;
+  }
+  .growth-timeline .gt-heading h2 { margin: 0; font-size: 32px; font-weight: 700; color: var(--gt-green); }
+
+  /* Track */
+  .growth-timeline .gt-track {
+    position: relative; list-style: none; margin: 0; padding: 0;
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px;
+  }
+  .growth-timeline .gt-track::before {
+    content: ""; position: absolute; left: 12.5%; right: 12.5%; top: 34px; height: 3px;
+    background: linear-gradient(90deg, var(--gt-bronze) 0%, var(--gt-green) 100%);
+    border-radius: 3px; transform-origin: left; transform: scaleX(0);
+    transition: transform 1.2s ease;
+  }
+  .growth-timeline.is-visible .gt-track::before { transform: scaleX(1); }
+
+  .growth-timeline .gt-item {
+    display: flex; flex-direction: column; align-items: center; text-align: center;
+    opacity: 0; transform: translateY(24px); transition: opacity .6s ease, transform .6s ease;
+  }
+  .growth-timeline.is-visible .gt-item { opacity: 1; transform: none; }
+  .growth-timeline.is-visible .gt-item:nth-child(2) { transition-delay: .25s; }
+  .growth-timeline.is-visible .gt-item:nth-child(3) { transition-delay: .5s; }
+  .growth-timeline.is-visible .gt-item:nth-child(4) { transition-delay: .75s; }
+
+  /* Node (icon circle on the line) */
+  .growth-timeline .gt-node {
+    position: relative; z-index: 1; width: 70px; height: 70px; border-radius: 50%;
+    background: #fff; border: 3px solid var(--gt-bronze); color: var(--gt-bronze);
+    display: flex; align-items: center; justify-content: center; font-size: 28px;
+    box-shadow: 0 0 0 8px #fff; transition: background .3s, color .3s;
+  }
+  .growth-timeline .gt-item:hover .gt-node { background: var(--gt-bronze); color: #fff; }
+
+  .growth-timeline .gt-year {
+    margin: 18px 0 14px; font-size: 13px; font-weight: 700; letter-spacing: 1px;
+    color: #fff; background: var(--gt-green); padding: 4px 14px; border-radius: 50px;
+  }
+  .growth-timeline .gt-year.is-muted { background: var(--gt-bronze-soft); color: var(--gt-bronze); }
+
+  /* Card */
+  .growth-timeline .gt-card {
+    width: 100%; box-sizing: border-box; background: #fff; padding: 26px 20px;
+    box-shadow: 0px 0 30px rgba(1, 41, 112, 0.08); border-radius: 4px;
+    border-top: 3px solid transparent; transition: border-color .3s, transform .3s;
+  }
+  .growth-timeline .gt-item:hover .gt-card { border-top-color: var(--gt-bronze); transform: translateY(-4px); }
+  .growth-timeline .gt-number { display: block; font-size: 40px; font-weight: 700; line-height: 1; color: var(--gt-green); }
+  .growth-timeline .gt-number small { font-size: 16px; font-weight: 600; color: var(--gt-bronze); margin-left: 4px; }
+  .growth-timeline .gt-label { margin: 10px 0 4px; font-size: 16px; font-weight: 600; color: var(--gt-text); }
+  .growth-timeline .gt-sub { margin: 0; font-size: 14px; color: var(--gt-muted); }
+
+  .growth-timeline .gt-total {
+    margin: 48px auto 0; text-align: center; font-size: 16px; color: var(--gt-text);
+  }
+  .growth-timeline .gt-total strong { color: var(--gt-green); font-size: 20px; }
+
+  /* Mobile: vertical timeline */
+  @media (max-width: 991px) {
+    .growth-timeline .gt-track { grid-template-columns: 1fr; gap: 28px; padding-left: 0; }
+    .growth-timeline .gt-track::before {
+      left: 34px; right: auto; top: 35px; bottom: 35px; width: 3px; height: auto;
+      background: linear-gradient(180deg, var(--gt-bronze) 0%, var(--gt-green) 100%);
+      transform-origin: top; transform: scaleY(0);
+    }
+    .growth-timeline.is-visible .gt-track::before { transform: scaleY(1); }
+    .growth-timeline .gt-item {
+      display: grid; grid-template-columns: 70px 1fr; column-gap: 20px;
+      align-items: start; text-align: left;
+    }
+    .growth-timeline .gt-node { grid-row: span 2; }
+    .growth-timeline .gt-year { justify-self: start; margin: 4px 0 10px; }
+    .growth-timeline .gt-card { grid-column: 2; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .growth-timeline .gt-track::before,
+    .growth-timeline .gt-item { transition: none; }
+  }
+  /* ================= END GROWTH TIMELINE ================= */
